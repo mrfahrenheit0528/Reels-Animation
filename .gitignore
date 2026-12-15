@@ -1,0 +1,20 @@
+# rendered frame sequences and test stills (regenerated from the .blend files)
+renders/final_frames*/
+renders/preview_frames/
+renders/shots*/
+renders/p2/
+renders/p3/
+renders/pf/
+renders/test_*.png
+renders/*_preview*.mp4
+renders/profile/test_*.png
+renders/profile/cover_test_*.png
+renders/profile/cmp_*.png
+renders/profile/circle_*.png
+# Blender autosaves / backups
+*.blend1
+blender/*_v1.blend
+blender/*_backup.py
+__pycache__/
+renders/*.log
+renders/final_check/

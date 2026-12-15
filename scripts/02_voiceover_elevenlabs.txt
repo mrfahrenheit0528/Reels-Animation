@@ -1,0 +1,52 @@
+=== VERSION A — Eleven v3 (with audio tags) ===
+Paste everything between the lines into ElevenLabs, with the model set to "Eleven v3".
+---------------------------------------------------------------
+[curious] This Christmas song lost the race to number one... [dramatic pause] to a song its own singer was on.
+
+1984. George Michael of Wham! is visiting his parents. While Andrew watches TV downstairs, George goes up to his childhood bedroom...
+
+[excited] ...and comes back down with "Last Christmas."
+
+He writes it, produces it, and Wham! goes for the Christmas number one.
+
+[serious] But that same month, Band Aid releases "Do They Know It's Christmas?" for famine relief in Ethiopia. And one of its singers... [dramatic pause] is George.
+
+"Last Christmas" gets stuck at number two. [warm] So George gives his royalties to the same cause.
+
+[softly] George passed away on Christmas Day, 2016.
+
+[warm] Then, on New Year's Day 2021, thirty-six years later, "Last Christmas" finally hit number one. [softly] Andrew called it a fitting tribute to George. [excited] And in 2023... Christmas number one.
+
+[playful] Not bad, for a song that once lost the race to number one...
+---------------------------------------------------------------
+
+
+=== VERSION B — Multilingual v2 / Turbo (plain, with pauses) ===
+Use this one if you are NOT on v3. Those models read audio tags aloud, so this version has none.
+---------------------------------------------------------------
+This Christmas song lost the race to number one... <break time="0.5s" /> to a song its own singer was on.
+
+1984. George Michael of Wham! is visiting his parents. While Andrew watches TV downstairs, George goes up to his childhood bedroom...
+
+...and comes back down with "Last Christmas."
+
+He writes it, produces it, and Wham! goes for the Christmas number one.
+
+But that same month, Band Aid releases "Do They Know It's Christmas?" for famine relief in Ethiopia. And one of its singers... <break time="0.5s" /> is George.
+
+"Last Christmas" gets stuck at number two. So George gives his royalties to the same cause.
+
+<break time="0.4s" /> George passed away on Christmas Day, 2016. <break time="0.6s" />
+
+Then, on New Year's Day 2021, thirty-six years later, "Last Christmas" finally hit number one. <break time="0.4s" /> Andrew called it a fitting tribute to George. <break time="0.4s" /> And in 2023... Christmas number one.
+
+Not bad, for a song that once lost the race to number one...
+---------------------------------------------------------------
+
+Settings tips:
+- Use the same voice and settings as reel 01, so the channel sounds consistent.
+- Target length: about 41–45 seconds. If it runs long, raise the speed slightly (1.05–1.1).
+- Say "Wham!" as "Wham", with no pause after it.
+- Line 7 (2016) should be calm and slower, with no excitement. Regenerate just that line if it comes out too upbeat.
+- The last line should trail off. It loops straight back into the first line's "...to a song its own singer was on."
+- Export as MP3 and save it to: F:\Working Folder\Nanay\audio\02_voiceover.mp3

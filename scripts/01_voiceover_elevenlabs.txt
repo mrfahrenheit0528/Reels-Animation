@@ -1,0 +1,47 @@
+=== VERSION A — Eleven v3 (with audio tags) ===
+Paste everything between the lines into ElevenLabs, with the model set to "Eleven v3".
+---------------------------------------------------------------
+[curious] You know this song from Michael Jackson. But the first kid who sang it... [dramatic pause] got in trouble.
+
+1952. A British songwriter, Tommie Connor, writes a cheeky little Christmas song.
+
+Thirteen-year-old Jimmy Boyd records it... [excited] and it shoots to number one!
+
+But some listeners heard it differently. [whispers] A mom... kissing a man who isn't Dad?
+
+[serious] In Boston, church leaders reportedly condemned it. So, the story goes, Jimmy was sent to explain...
+
+[playful] Santa was Dad. In costume. The whole time.
+
+[warm] Eighteen years later, twelve-year-old Michael and his brothers made it a classic all over again.
+
+[curious] So... who did YOU hear it from first?
+---------------------------------------------------------------
+
+
+=== VERSION B — Multilingual v2 / Turbo (plain, with pauses) ===
+Use this one if you are NOT on v3. Those models read audio tags aloud, so this version has none.
+---------------------------------------------------------------
+You know this song from Michael Jackson. But the first kid who sang it... <break time="0.6s" /> got in trouble.
+
+1952. A British songwriter, Tommie Connor, writes a cheeky little Christmas song.
+
+Thirteen-year-old Jimmy Boyd records it... and it shoots to number one!
+
+But some listeners heard it differently. <break time="0.4s" /> A mom... kissing a man who isn't Dad?
+
+In Boston, church leaders reportedly condemned it. So, the story goes, Jimmy was sent to explain...
+
+Santa was Dad. In costume. The whole time.
+
+Eighteen years later, twelve-year-old Michael and his brothers made it a classic all over again.
+
+So... who did YOU hear it from first?
+---------------------------------------------------------------
+
+Settings tips:
+- Voice: a warm storyteller or narrator voice, friendly rather than deep "movie trailer".
+- Stability: about 40–50% (lower = more expressive). Similarity: about 75%.
+- Target length: about 35–40 seconds. If it comes out longer, raise the speed slightly (1.05–1.1).
+- Export as MP3 or WAV and save it to: F:\Working Folder\Nanay\audio\01_voiceover.mp3
+- Keep "reportedly" and "the story goes". Those words keep the Boston part accurate.
