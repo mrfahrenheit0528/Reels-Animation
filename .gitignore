@@ -18,3 +18,7 @@ blender/*_backup.py
 __pycache__/
 renders/*.log
 renders/final_check/
+
+# copyrighted song and any mix containing it: keep local, never push
+flat/*_song*
+flat/song/
