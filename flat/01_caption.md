@@ -10,13 +10,19 @@ Hindi ito nanalo sa Metropop 1978. Pero ito ang narinig ng mundo. 🌏
 Kung may magulang ka pang matatawagan, tawagan mo na ngayon. ❤️
 Sino ang gusto mong isunod naming alamat? 👇
 
-🎵 "Anak" ni Freddie Aguilar (1978)
-Ang mga eksena ay animated na pagsasadula. Boses: AI (ElevenLabs).
+🎵 MUSIC CREDITS
+"Anak" (1978)
+Isinulat at inawit ni Freddie Aguilar
+Label: Vicor Music (Sunshine)
+Ang lahat ng karapatan sa kanta ay sa mga may-ari nito. Hindi sa amin ang musikang ito.
+
+🎬 Animated na pagsasadula ang mga eksena. Boses: AI (ElevenLabs).
 
 #FreddieAguilar #Anak #OPM #PinoyLegends #KwentongPinoy #PinoyMusic #OPMClassics #MusicHistory #PinoyAnimation #Tagalog
 
 ## TikTok
 Isinulat niya ang "Anak" para humingi ng tawad 😢 Sino ang susunod na alamat? 👇
+🎵 "Anak", isinulat at inawit ni Freddie Aguilar (Vicor Music, 1978) | Boses: AI (ElevenLabs)
 #FreddieAguilar #Anak #OPM #KwentongPinoy #PinoyAnimation #fyp
 
 ## YouTube
