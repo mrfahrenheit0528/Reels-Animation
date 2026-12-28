@@ -37,7 +37,7 @@ Pero may isang bagay na hindi kayang kunin ng dilim. Ang boses niya.
 Kumapit siya sa Diyos. At muli siyang kumanta. Hindi na tungkol sa pusong sawi. Mga awit na ng pananampalataya.
 
 **7. PAALAM, IDOL**
-Nobyembre 29, 2020. Pumanaw si April Boy Regino sa edad na limampu't siyam.
+November 29, 2020. Pumanaw si April Boy Regino sa edad na limampu't siyam.
 At sa huling pagkakataon, isinuot sa kanya ang jacket... at ang cap.
 Kasi ang tunay na idol, hindi nawawala. Naririnig mo pa rin siya.
 Kaya kung may idol ka sa buhay... sabihin mo na sa kanya, habang naririnig ka pa niya.
