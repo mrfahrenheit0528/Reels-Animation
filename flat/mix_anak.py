@@ -1,7 +1,7 @@
-"""python3 mix_anak.py song.wav cuts.json outdir  -> sfx.wav, song_edit.wav, mix.wav
+"""python3 mix_anak.py song.wav cuts.json outdir [voice.wav] -> sfx.wav, song_edit.wav, mix.wav
 All effects are synthesised here. The song edit removes one block of the repeating outro."""
 import numpy as np,wave,json,sys
-sr=44100;R=np.random.default_rng(7);songf,cj,od=sys.argv[1:4];C=json.load(open(cj));END=C['end'];N=int(sr*END)
+sr=44100;R=np.random.default_rng(7);songf,cj,od=sys.argv[1:4];VO=sys.argv[4] if len(sys.argv)>4 else None;C=json.load(open(cj));END=C['end'];N=int(sr*END)
 S={c['name']:c for c in C['cuts']}
 def load(f):
     w=wave.open(f);return np.frombuffer(w.readframes(w.getnframes()),'<i2').reshape(-1,2).astype(float)/32768
@@ -96,7 +96,7 @@ put(.05,clap(3.2,520),.2);put(.05,cheer(3),.13)
 put(at('title',None,.1),crackle(2.5),.16);put(at('title',None,.02),thump(75),.45);put(at('title',None,.36),thump(110,.35),.4);put(at('title',None,.36),pop(300),.2)
 f=S['field'];put(f['t'],birds(f['d'],15),.1,-.3);steps(f['t'],2.5,8,.12,pan=lambda u:-.5+u*.4);put(at('field',1),pop(),.25);put(at('field',1,1.4),pop(430),.3)
 put(at('dream',0,.6),pop(620),.22,-.4);put(at('dream',1,.5),pop(760),.22,.4)
-for i in range(3):put(at('dream',2,i*.75),pop(520+i*130),.28);put(at('dream',2,i*.75),ding([523,659,784][i],.9),.09)
+for i in range(3):put(S['dream']['t']+C['gmk'][i],pop(520+i*130),.28);put(S['dream']['t']+C['gmk'][i],ding([523,659,784][i],.9),.09)
 l=S['leave'];put(l['t'],cricket(l['d']),.045,.2);steps(l['t'],2.4,6.4,.2,pan=lambda u:u*.3);steps(l['t']+4.6,4.6,6.4,.2,pan=lambda u:.3+u*.6);put(at('leave',2,1.0),thump(55,.9),.4)
 a=S['apart'];put(a['t'],nz(a['d'],150,600)*bell(a['d'],.8),.04);steps(a['t'],a['d'],6,.13,pan=lambda u:.5)
 s=S['street'];put(s['t']+.35,pop(400),.28);steps(s['t'],3.4,7,.17,1,lambda u:-.6+u*.3);put(s['t']+.6,engine(5),.17);put(s['t']+2.1,horn(),.14)
@@ -105,7 +105,7 @@ put(at('alone',1),pop(560),.18,.3);put(at('alone',1,.3),ding(784,1.6),.08)
 r=S['room'];put(r['t'],rain(r['d']),.075)
 for k in range(4):put(r['t']+k*r['d']/4.6,scribble(r['d']/4.6*.86),.07,.15)
 p=S['paper'];put(p['t']+.05,paper(),.17);L1=p['m'][2]-p['m'][1]
-for q in(.36,.56,.78):put(at('paper',1,L1*q),shutter(),.3)
+for q in C['pics']:put(p['t']+q,shutter(),.3)
 put(at('paper',2,.32),thump(65,.8),.5);put(at('paper',2,.35),ding(440,2),.12);put(at('paper',2,.85),scribble(.55),.12)
 h=S['home'];put(h['t'],birds(h['d'],12),.085,.3);steps(h['t'],h['m'][1],6,.17,pan=lambda u:.6-u*.4);steps(at('home',2),1,8,.15);put(at('home',2,1.05),nz(.35,150,900)*ad(.35,.03,2),.2)
 for i in range(3):put(at('home',2,1.3+i*.45),ding([659,784,988][i],1.4),.06)
@@ -134,19 +134,20 @@ put(at('outro',1),pop(760),.28);put(at('outro',1,.05),ding(1568,1.4),.16)
 # --- song edit: find the best invisible cut in the repeating outro
 s=load(songf);mo=s.mean(1);hop=2205
 sp=np.array([np.abs(np.fft.rfft(mo[i:i+4410]*np.hanning(4410)))[8:300] for i in range(0,len(mo)-4410,hop)]);sp=np.log(sp+.05);sp-=sp.mean(1,keepdims=True)
-best=(-9,);tops={}
 last=np.where(np.sqrt(np.convolve(mo**2,np.ones(4410)/4410,'same'))>.004)[0][-1]/sr
-for of in np.arange(last-END-3.2,last-END-1.5,.05):
-    for a in np.arange(164,184,.25):
+if VO:OFS,AS=np.arange(55,last-END-.5,.05),np.arange(60,min(150,END-15),.25)   # drop one verse, start a little into the intro
+else:OFS,AS=np.arange(last-END-3.2,last-END-1.5,.05),np.arange(164,184,.25)
+best=(-9,)
+for of in OFS:
+    for a in AS:
         i,j=int(a*20),int(round((a+of)*20))
         if j+30>=len(sp):continue
         A,B=sp[i-30:i+30].ravel(),sp[j-30:j+30].ravel();g=(A*B).sum()/np.sqrt((A*A).sum()*(B*B).sum())
-        tops[round(of*2)/2]=max(tops.get(round(of*2)/2,(-9,)),(g,a,of))
         if g>best[0]:best=(g,a,of)
-print({k:(round(float(v[0]),2),float(v[1]),round(float(v[2]),2)) for k,v in tops.items()});g,a,of=best;i=int(a*sr);w_=6000;ref=mo[i-w_:i+w_];cand=[(np.dot(ref,mo[int((a+of)*sr)+e-w_:int((a+of)*sr)+e+w_]),e) for e in range(-2205,2206,3)];e=max(cand)[1]
+g,a,of=best;i=int(a*sr);w_=6000;ref=mo[i-w_:i+w_];cand=[(np.dot(ref,mo[int((a+of)*sr)+e-w_:int((a+of)*sr)+e+w_]),e) for e in range(-2205,2206,3)];e=max(cand)[1]
 j=int((a+of)*sr)+e;F=int(.12*sr);k=np.linspace(0,1,F)[:,None]
-ed=np.vstack([s[:i],s[i:i+F]*np.cos(k*np.pi/2)+s[j:j+F]*np.sin(k*np.pi/2),s[j+F:]]);ed=np.vstack([ed,np.zeros((N,2))])[:N]
-print(f'song sound ends {last:.1f}s; cut at {a:.2f}s -> {j/sr:.2f}s, similarity {g:.2f}; edit ends {(last-(j-i)/sr):.1f}s of {END:.1f}s')
+ed=np.vstack([s[:i],s[i:i+F]*np.cos(k*np.pi/2)+s[j:j+F]*np.sin(k*np.pi/2),s[j+F:]]);s0=max(0,int((last+1.0-(j-i)/sr-END)*sr)) if VO else 0;ed=np.vstack([ed[s0:],np.zeros((N,2))])[:N];ed[:4410]*=np.linspace(0,1,4410)[:,None]
+print(f'song sound ends {last:.1f}s; cut at {a:.2f}s -> {j/sr:.2f}s, similarity {g:.2f}; song starts {s0/sr:.1f}s in; edit ends {(last-(j-i)/sr-s0/sr):.1f}s of {END:.1f}s')
 # --- song treatments and volume moves
 k,z,w,c,q,o,v,d,h=[S[n] for n in('call','outro','walkoff','contest','radio','world','vigil','read','home')]
 lp=bp(ed,40,700);tel=bp(ed,450,2600)*1.5
@@ -158,8 +159,17 @@ vol=10**(ramp(db)/20)[:,None]
 m1=ramp([(0,0),(at('vigil',1),0),(at('vigil',1,.6),1),(c['t']-.6,1),(c['t'],0),(w['t'],0),(w['t']+.8,1),(at('walkoff',1),1),(at('walkoff',1,.25),0),(END,0)])[:,None]
 m2=ramp([(0,0),(q['t'],0),(q['t']+.15,1),(q['t']+1.9,1),(q['t']+2.3,0),(END,0)])[:,None]
 song=(ed*(1-m1)*(1-m2)+lp*m1*(1-m2)*1.1+tel*m2)*vol*np.minimum(1,(N-np.arange(N))/(sr*.9))[:,None]
-fx*=1.9;fx=np.tanh(fx*.9)/.9;mix=song*.62+fx*.8;mix=np.tanh(mix*1.05)
+fx*=1.9;fx=np.tanh(fx*.9)/.9;mix=song*.62+fx*.8;
+if VO:
+    vo=load(VO)[:N];vo=np.vstack([vo,np.zeros((N-len(vo),2))])
+    on=np.zeros(N)
+    for a,b in C['voice']:on[int(max(0,a-.12)*sr):int(b*sr)]=1
+    n=int(.35*sr);on=np.convolve(np.pad(on,(n//2,n)),np.ones(n)/n,'same')[n//2:n//2+N]   # smooth ducking
+    on=on[:,None];sg=song*.62;low=bp(sg,30,330);sg=sg*(1-on)+(sg*.55+low*.45)*on       # leave room for speech
+    mix=vo*.95+sg*10**(-9.5*on/20)*1.25+fx*.8*10**(-3*on/20)
+    song=sg*10**(-9.5*on/20)*1.25/.62
+mix=np.tanh(mix*1.05)
 save(od+'/sfx.wav',fx*.8);save(od+'/song_edit.wav',song*.62);save(od+'/mix.wav',mix)
 print('peaks song %.2f sfx %.2f mix %.2f'%(abs(song*.62).max(),abs(fx*.8).max(),abs(mix).max()))
 for c in C['cuts']:
-    a,b=int(c['t']*sr),int((c['t']+c['d'])*sr);f=lambda x:20*np.log10(np.sqrt((x[a:b]**2).mean())+1e-9);print(f"{c['t']:6.1f} {c['name']:8} song {f(song*.62):6.1f}  sfx {f(fx*.8):6.1f}")
+    a,b=int(c['t']*sr),int((c['t']+c['d'])*sr);f=lambda x:20*np.log10(np.sqrt((x[a:b]**2).mean())+1e-9);print(f"{c['t']:6.1f} {c['name']:8} song {f(song*.62):6.1f}  sfx {f(fx*.8):6.1f}"+(f"  voice {f(vo*.95):6.1f}" if VO else ''))

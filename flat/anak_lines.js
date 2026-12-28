@@ -1,6 +1,6 @@
 /* Spoken lines in order: [scene, text, pause after]. * marks a yellow keyword.
-   Until the voiceover exists, times are estimated from text length. With a voiceover, fill VO with each line's start time (seconds) + the end time. */
-const VO=null;
+   Until the voiceover exists, times are estimated from text length. anak_timing.js (from the voiceover) overrides that. */
+const VO=typeof VOT=='undefined'?null:VOT;
 const LINES=[
 [stage,'Kilala sa *maraming *bansa ang kanta niya.',.3],[stage,'Pero alam mo bang isinulat niya ito…',.25],[stage,'para humingi ng *TAWAD?',.6],
 [title,'',2.6],
@@ -26,5 +26,10 @@ const LINES=[
 [outro,'Sino ang gusto mong isunod naming *alamat?',.4],[outro,'*I-comment mo.',1.6]];
 const COL=new Map([[stage,'#e2603a'],[title,'#24375e'],[field,'#ffb347'],[dream,'#24375e'],[leave,'fade'],[apart,'fade'],[street,'#7a3b32'],[bar,'fade'],[alone,'fade'],[room,'#fff3d8'],[paper,'#f6b47a'],[home,'#e9b872'],[read,'fade'],[vigil,'#17305a'],[contest,'fade'],[walkoff,'#ffb347'],[radio,'#1b2a5c'],[world,'fade'],[tribute,'fade'],[listen,'#5fa398'],[call,'#e2603a']]);
 const CUT=[],CAP=[];let END=.25;
-LINES.forEach(([fn,tx,gap],i)=>{const n=tx.replace(/\*/g,''),s=VO?VO[i]:END,e=VO?VO[i+1]:s+(tx?Math.max(.9,n.length/14.2+(n.match(/[.,:?]/g)||[]).length*.16):0);
- let c=CUT.at(-1);if(!c||c[1]!=fn){c=[i?s-.12:0,fn,COL.get(fn)||'fade',[]];CUT.push(c)}c[3].push(s-c[0]);if(tx)CAP.push([s,VO?e:e+Math.min(gap,.45),tx]);END=VO?e:e+gap});
+LINES.forEach(([fn,tx,gap],i)=>{const n=tx.replace(/\*/g,''),s=VO?VO.start[i]:END,e=VO?VO.end[i]:s+(tx?Math.max(.9,n.length/14.2+(n.match(/[.,:?]/g)||[]).length*.16):0);
+ let c=CUT.at(-1);if(!c||c[1]!=fn){c=[i?s-.12:0,fn,COL.get(fn)||'fade',[]];CUT.push(c)}c[3].push(s-c[0]);if(tx)CAP.push([s,e+(VO?.12:Math.min(gap,.45)),tx,VO&&VO.words[i]]);END=e+gap});
+if(VO)END=VO.total;
+/* time of the word that starts with p, in the caption line that starts with l */
+function wt(l,p){const c=CAP.find(c=>c[2].replace(/\*/g,'').startsWith(l));return c&&c[3]?c[3][c[2].split(' ').findIndex(w=>w.replace('*','').startsWith(p))]:null}
+const sc=n=>CUT.find(c=>c[1].name==n)[0];
+const PICS=['minahal','naligaw','nagsisi'].map(w=>wt('Kwento ito',w)-sc('paper')),GMK=['Gitara','Musika','Kalayaan'].map(w=>wt('Gitara',w)-sc('dream'));
