@@ -1,7 +1,7 @@
-"""python3 mix_april.py cuts.json outdir voice.wav -> music.wav, sfx.wav, mix.wav
+"""python3 mix_april.py cuts.json outdir voice.wav [song.wav] -> music.wav, sfx.wav, mix.wav
 Music is an original bed made here (no April Boy song). Effects reuse the instruments in mix_anak.py."""
 import sys,os
-cj,od,vf=sys.argv[1:4];sys.argv=['x','-',cj,od,vf]
+cj,od,vf=sys.argv[1:4];SONG=sys.argv[4] if len(sys.argv)>4 else None;sys.argv=['x','-',cj,od,vf]
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mix_anak.py')).read().split('# --- placement')[0])
 def at(n,k=0,o=0):return S[n]['t']+(S[n]['m'][k] if k is not None else 0)+o
 def steps(t0,d,w,v=.16,pan=lambda u:0):
@@ -61,7 +61,7 @@ for k in range(3):put(o['t']+.15+k*.16,pop(420+k*120),.22)
 put(at('tanong',1),pop(760),.28);put(at('tanong',1,.05),ding(1568,1.4),.15)
 fx*=1.9;fx=np.tanh(fx*.9)/.9*.8
 # --- original music: plucked guitar, soft keys pad, bass, light drums in the famous years
-M=np.zeros((N+4*sr,2));hz=lambda m:440*2**((m-69)/12)
+M=np.zeros((N+4*sr,2));KEY=-3 if SONG else 0;hz=lambda m:440*2**((m+KEY-69)/12)   # bed moves to the song's key
 def pluck(m,d=2.4):
     p=max(2,int(sr/hz(m)));n=int(sr*d);b=R.uniform(-1,1,p);b=(b+np.roll(b,1)+np.roll(b,2))/3;y=np.empty(n)
     for i in range(0,n,p):y[i:i+p]=b[:min(p,n-i)];b=.996*(.5*b+.5*np.roll(b,1))
@@ -88,10 +88,18 @@ for a,b,ch,lv in secs:
             for k in(2,6):add(a+q*bar+k*st,nz(.16,500,5000)*ad(.16,.002,3),.13)
             for k in range(8):add(a+q*bar+k*st,nz(.04,6000,12000)*ad(.04,.001,3),.045,.3)
 M=M[:N];M*=np.minimum(1,(END-np.arange(N)/sr)/1.4)[:,None];M/=np.sqrt((M**2).mean());M*=10**(-19/20)
+if SONG:   # (video start, video end, song time at start, fade in, fade out); the bed fills the gaps
+    so=load(SONG);act=np.sqrt((so[20*sr:270*sr]**2).mean());so=so*10**(-18.5/20)/act;G=np.zeros((N,2));gate=np.zeros(N)
+    ti=X('title2')+.04;bo=X('boys')+.27;sw=ti+2.51;segs=[(X('fame')-.1,sw,30.51-(ti-X('fame')+.1),.25,.12),(sw,X('balita')+2.4,127.85-(bo-sw),.12,2.2),(at('liwanag',1),X('paalam')+1,184.88,.5,2.2),(X('rinig')-.2,END,272.3-(END-X('rinig')+.2),.7,.3)]
+    for a,b,p,fi,fo in segs:
+        i,j=int(a*sr),min(N,int(b*sr));q=so[int(p*sr):int(p*sr)+j-i];q=np.vstack([q,np.zeros((j-i-len(q),2))]);t=np.arange(j-i)/sr;e=np.sqrt(np.clip(t/fi,0,1)*np.clip((t[-1]-t)/fo,0,1))
+        G[i:j]+=q*e[:,None];gate[i:j]=np.maximum(gate[i:j],e**2);print(f'song {p:.1f}-{p+b-a:.1f}s -> video {a:.1f}-{b:.1f}s')
+    k=int((X('balita')-.2)*sr);m=min(N,k+int(2.7*sr));w_=np.clip(np.arange(m-k)/sr/.9,0,1)[:,None];G[k:m]=G[k:m]*(1-w_)+bp(G,40,480)[k:m]*w_*1.2   # sinks underwater when the news comes
+    M=M*np.sqrt(1-gate)[:,None]+G
 vo=load(VO)[:N];vo=np.vstack([vo,np.zeros((N-len(vo),2))]);on=np.zeros(N)
 for a,b in C['voice']:on[int(max(0,a-.12)*sr):int(b*sr)]=1
 n=int(.4*sr);on=np.convolve(np.pad(on,(n//2,n)),np.ones(n)/n,'same')[n//2:n//2+N][:,None]
-mu=M*10**(-9*on/20);mix=np.tanh((vo*.95+mu+fx*10**(-3*on/20))*1.05)
+mu=M*10**(-9*on/20) if not SONG else (M*(1-on)+(M*.5+bp(M,30,330)*.5)*on)*10**(-8.5*on/20);mix=np.tanh((vo*.95+mu+fx*10**(-3*on/20))*1.05)
 save(od+'/music.wav',mu);save(od+'/sfx.wav',fx);save(od+'/mix.wav',mix);print('peaks music %.2f sfx %.2f mix %.2f'%(abs(mu).max(),abs(fx).max(),abs(mix).max()))
 for c in CC:
     a,b=int(c['t']*sr),int((c['t']+c['d'])*sr);f=lambda x:20*np.log10(np.sqrt((x[a:b]**2).mean())+1e-9);print(f"{c['t']:6.1f} {c['name']:9} music {f(mu):6.1f} sfx {f(fx):6.1f} voice {f(vo*.95):6.1f}")
