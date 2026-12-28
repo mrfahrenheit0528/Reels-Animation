@@ -1,7 +1,7 @@
 # Pinoy Legends 03: Francis Magalona, "MASTER RAPPER"
 
 **Anggulo:** Hindi siya sundalo sa labanan, pero binigyan siya ng saludo at bandila dahil sa musika niya.
-**Haba:** mga 3 minuto (ang voiceover ang magtatakda) | **Format:** 1080x1920, flat 2D, walang watermark
+**Haba:** mga 2 1/2 minuto (ang voiceover ang magtatakda) | **Format:** 1080x1920, flat 2D, walang watermark
 
 ## Voiceover
 
