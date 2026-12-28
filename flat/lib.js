@@ -39,7 +39,7 @@ function man(o){at(o.x,o.y,o.s||1,()=>{setBox();
  const head=fn=>ink(()=>at(hx,hy-24,1.2,fn,1,o.tilt||0));
  if(o.hair=='long')head(()=>S('M-122-40C-130 60-150 150-138 238C-60 268 70 268 138 236C150 150 130 60 122-40Z',o.hc2));
  if(o.behind)ink(()=>o.behind(sh));
- if(o.armL&&o.lback)arm(-84,o.armL,o.bl||1,o.shirt2);
+ if(o.armL&&o.lback)arm(-84,o.armL,o.bl||1,o.sl2||o.shirt2);
  ink(()=>{
  S(`M-108 ${sh+34}C-104 ${sh-2}-60 ${sh-8}-34 ${sh-12}L34 ${sh-12}C60 ${sh-8} 104 ${sh-2} 108 ${sh+34}L92 ${hip+30}Q0 ${hip+52}-92 ${hip+30}Z`,o.shirt);
  S(`M40 ${sh-10}C72 ${sh-6} 104 ${sh-2} 108 ${sh+34}L92 ${hip+30}Q60 ${hip+42} 34 ${hip+42}C66 ${hip-60} 62 ${sh+80} 40 ${sh-10}Z`,o.shirt2);
@@ -69,13 +69,16 @@ function man(o){at(o.x,o.y,o.s||1,()=>{setBox();
   if(o.phones){D('M-118 0C-124-190 124-190 118 0',18,'#2b2030');R(-140,-26,38,76,16,'#e2603a');R(102,-26,38,76,16,'#e2603a')}
   if(o.hair=='short')S('M-116 6C-130-90-90-150-6-148C96-150 130-84 116 4C104-10 100-34 92-56C52-44-10-52-46-82C-60-58-92-44-100-24C-106-14-110-4-116 6Z',o.hc);
   if(o.hat){O(0,-88,180,29,'#2b1c1c');S('M-108-92C-104-190-78-206 0-200C78-206 104-190 108-92Q0-72-108-92Z','#3d2a28');S('M-109-116Q0-94 109-116L108-90Q0-70-108-90Z','#b8502f')}
+  if(o.shades){D('M-104 0L-70 2M104 0L70 2',8,'#17111b');for(const q of[-1,1]){S(`M${q*42+l*10-38} -20h76q6 0 5 10q-4 44-42 44q-40 0-43-44q-1-10 4-10Z`,'#17111b');D(`M${q*42+l*10-22} -6l14 22`,6,'rgba(255,255,255,.3)')}D(`M${l*10-10} -8h20`,8,'#17111b')}
+  if(o.cap)capArt(o.cap,o.cap2);
   if(o.tear!=null)for(const q of[-1,1]){let k=o.tear-(q>0?.35:0);if(k>0){let u=k%1.5;O(q*46+l*14,24+u*58,7,11,`rgba(150,215,245,${cl(1.8-u*1.3)})`)}}
  });
  if(o.front)ink(()=>o.front(sh));
- if(o.armL&&!o.lback)arm(-84,o.armL,o.bl||1,o.shirt2);
- if(o.armR)arm(84,o.armR,o.br||-1,o.shirt);
+ if(o.armL&&!o.lback)arm(-84,o.armL,o.bl||1,o.sl2||o.shirt2);
+ if(o.armR)arm(84,o.armR,o.br||-1,o.sl||o.shirt);
  if(o.over)ink(()=>o.over(sh));
 },o.flip?-1:1)}
+function capArt(a='#c8322f',b='#96211f'){S('M-119-48C-120-188-62-214 0-214C62-214 120-188 119-48Q0-92-119-48Z',a);S('M40-210C90-196 120-150 119-48Q90-62 66-68C78-120 70-180 40-210Z',b);D('M0-212Q-10-150 0-84',4,b);O(0,-214,13,8,b);O(0,-140,34,30,'#fff6e2');S('M0-164l7 15 17 2-12 12 3 16-15-8-15 8 3-16-12-12 17-2Z','#ffc23f');S('M-112-70Q0-116 112-70Q158-34 132-22Q0-66-132-22Q-158-34-112-70Z',b);D('M-120-32Q0-76 120-32',4,a)}
 const LONG={hair:'long',hc:'#241619',hc2:'#180e11'};
 const DAD={hair:'short',hc:'#7d7672',stache:1,lines:1,skin:'#b97a52',skin2:'#9b6140',shirt:'#f1e4c8',shirt2:'#d8c5a0',collar:'#fff6e2',pants:'#6a5346',pants2:'#533f35'};
 const cam=(x,y,z,fn)=>{g.save();g.translate(W/2,H/2);g.scale(z,z);g.translate(-x,-y);fn();g.restore()};

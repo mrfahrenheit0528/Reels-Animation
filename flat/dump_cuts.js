@@ -1,3 +1,3 @@
-// node dump_cuts.js > cuts.json : scene and line times for the sound mix
-const{chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage();await p.goto('file://'+__dirname+'/anak.html');
-console.log(JSON.stringify(await p.evaluate(()=>({end:END,pics:PICS,gmk:GMK,voice:CAP.map(c=>[c[0],c[1]]),cuts:CUT.map((c,i)=>({name:c[1].name,t:c[0],d:(CUT[i+1]?.[0]??END)-c[0],m:c[3],wipe:c[2]!='fade'}))}))));await b.close()})()
+// [PAGE=april.html] node dump_cuts.js > cuts.json : scene and line times for the sound mix
+const{chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage();await p.goto('file://'+__dirname+'/'+(process.env.PAGE||'anak.html'));
+console.log(JSON.stringify(await p.evaluate(()=>({end:END,pics:typeof PICS=='undefined'?0:PICS,gmk:typeof GMK=='undefined'?0:GMK,cue:typeof CUE=='undefined'?0:CUE,jk:typeof JK=='undefined'?0:JK,voice:CAP.map(c=>[c[0],c[1]]),cuts:CUT.map((c,i)=>({name:c[1].name,t:c[0],d:(CUT[i+1]?.[0]??END)-c[0],m:c[3],wipe:c[2]!='fade'}))}))));await b.close()})()
